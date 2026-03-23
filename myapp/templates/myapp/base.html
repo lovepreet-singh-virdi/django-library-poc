@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" type="text/css" href="{% static 'myapp/style.css' %}">
+    <title>eBook Website - {% block title %}Welcome!{% endblock %}</title>
+</head>
+<body>
+    <h1>{% block myhdg %}Hello User{% endblock %}</h1>
+
+    {% block body_block %}
+    {% endblock %}
+
+    <hr />
+    <ul>
+        <li class="hbar1"><a href="{% url 'myapp:about' %}">Find out about this site</a></li>
+        <li class="hbar1"><a href="{% url 'myapp:index' %}">Click here to return to main page</a></li>
+    </ul>
+</body>
+</html>
