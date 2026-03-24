@@ -1,0 +1,22 @@
+{% extends 'myapp/base.html' %}
+{% block body_block %}
+    {% if name %}
+        <p>Hello {{ name }}.</p>
+    {% endif %}
+    {% if category %}
+        <p>Category selected: {{ category }}.</p>
+    {% else %}
+        <p>No category selected (showing all).</p>
+    {% endif %}
+
+    {% if booklist %}
+        <h3>Books</h3>
+        <ul>
+            {% for book in booklist %}
+                <li>{{ book.title }} - ${{ book.price }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No books found for your criteria.</p>
+    {% endif %}
+{% endblock %}

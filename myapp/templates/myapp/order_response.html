@@ -1,0 +1,13 @@
+{% extends 'myapp/base.html' %}
+{% block body_block %}
+    <h2>Order Submitted</h2>
+    <p>Order ID: {{ order.id }}</p>
+    <p>Type: {{ order.get_order_type_display }}</p>
+    <p>Member: {{ order.member.get_full_name|default:order.member.username }}</p>
+    <h3>Books</h3>
+    <ul>
+        {% for book in books %}
+            <li>{{ book.title }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

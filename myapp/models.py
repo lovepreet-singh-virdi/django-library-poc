@@ -49,6 +49,8 @@ class Member(User):
 
     class Meta:
         verbose_name = 'Member'
+        verbose_name_plural = 'Member'
+
 
 class Order(models.Model):
 
@@ -72,3 +74,14 @@ class Order(models.Model):
             f"on {self.order_date} "
             f"({self.total_items()} items)"
         )
+
+
+class Review(models.Model):
+    reviewer = models.EmailField()
+    book = models.ForeignKey(Book, on_delete=models.CASCADE)
+    rating = models.PositiveIntegerField()
+    comments = models.TextField(blank=True, null=True)
+    date = models.DateField(default=timezone.now)
+
+    def __str__(self):
+        return f"Review for {self.book.title} by {self.reviewer}"

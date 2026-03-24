@@ -1,0 +1,15 @@
+{% extends 'myapp/base.html' %}
+{% block body_block %}
+    <h2>Review Summary for {{ book.title }}</h2>
+    {% if not is_member %}
+        <p>You are not a registered member!</p>
+    {% else %}
+        {% if no_reviews %}
+            <p>No reviews submitted for this book yet.</p>
+        {% elif avg_rating %}
+            <p>Average rating: {{ avg_rating|floatformat:2 }}</p>
+        {% else %}
+            <p>No review data available.</p>
+        {% endif %}
+    {% endif %}
+{% endblock %}

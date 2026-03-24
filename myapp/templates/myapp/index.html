@@ -1,10 +1,16 @@
 {% extends 'myapp/base.html' %}
 
 {% block myhdg %}
-Hello Lovepreet
+{% if user.is_authenticated %}
+Hello {{ user.get_full_name|default:user.username }}
+{% else %}
+Hello Guest
+{% endif %}
 {% endblock %}
 
 {% block body_block %}
+<p>{{ login_message }}</p>
+<p><a href="{% url 'myapp:place_order' %}">Place an order</a></p>
 {% if booklist %}
     <h2>List of Books</h2>
     <ol>
