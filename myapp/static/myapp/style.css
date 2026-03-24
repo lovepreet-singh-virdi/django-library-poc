@@ -20,7 +20,7 @@ h1 {
 /* Horizontal navigation bar item */
 .hbar1 {
     display: inline-block;
-    margin: 0 12px;
+    margin: 0 10px;
 }
 
 /* Global link styling */
@@ -46,36 +46,82 @@ p {
     line-height: 1.5;
 }
 
-/* Navbar container (matches base.html unordered list) */
-body > ul {
+/* Navbar container */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: linear-gradient(90deg, #0f172a, #1e293b);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+}
+
+.topbar ul {
     list-style: none;
-    padding: 12px 16px;
+    padding: 12px 18px;
     margin: 0;
     text-align: center;
-    background: linear-gradient(90deg, #111827, #1f2937);
 }
 
-body > ul a {
-    color: #f9fafb;
+.topbar a {
+    color: #e2e8f0;
     font-weight: 600;
-    padding: 6px 10px;
-    border-radius: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
 }
 
-body > ul a:hover {
+.topbar a:hover {
     background: rgba(255, 255, 255, 0.14);
     text-decoration: none;
 }
 
-/* Content wrapper card */
-body > h1 + div,
-body > div {
-    max-width: 900px;
-    margin: 0 auto 32px;
+/* Content wrapper */
+.page {
+    max-width: 960px;
+    margin: 24px auto 40px;
+    padding: 0 16px;
+}
+
+.card {
     background: #ffffff;
     box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
     border-radius: 12px;
     padding: 20px 24px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 12px 0 24px;
+}
+
+.feature-card {
+    display: block;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    box-shadow: 0 4px 12px rgba(17, 24, 39, 0.06);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.feature-card h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    color: #0f172a;
+}
+
+.feature-card p {
+    margin: 0;
+    font-size: 14px;
+    color: #475569;
+}
+
+.feature-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(17, 24, 39, 0.12);
+    border-color: #cbd5e1;
+    text-decoration: none;
 }
 
 form {

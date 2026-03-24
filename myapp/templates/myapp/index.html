@@ -10,7 +10,25 @@ Hello Guest
 
 {% block body_block %}
 <p>{{ login_message }}</p>
-<p><a href="{% url 'myapp:place_order' %}">Place an order</a></p>
+<div class="feature-grid">
+    <a class="feature-card" href="{% url 'myapp:findbooks' %}">
+        <h3>Find Books</h3>
+        <p>Search by category and price.</p>
+    </a>
+    <a class="feature-card" href="{% url 'myapp:place_order' %}">
+        <h3>Place Order</h3>
+        <p>Borrow or purchase your picks.</p>
+    </a>
+    <a class="feature-card" href="{% url 'myapp:feedback1' %}">
+        <h3>Feedback</h3>
+        <p>Tell us your borrow/purchase preference.</p>
+    </a>
+    <a class="feature-card" href="{% url 'myapp:review' %}">
+        <h3>Review a Book</h3>
+        <p>Rate and comment on what you read.</p>
+    </a>
+</div>
+
 {% if booklist %}
     <h2>List of Books</h2>
     <ol>

@@ -6,21 +6,29 @@
     <title>eBook Website - {% block title %}Welcome!{% endblock %}</title>
 </head>
 <body>
-    <h1>{% block myhdg %}Hello User{% endblock %}</h1>
+    <nav class="topbar">
+        <ul>
+            <li class="hbar1"><a href="{% url 'myapp:about' %}">About</a></li>
+            <li class="hbar1"><a href="{% url 'myapp:findbooks' %}">Find Books</a></li>
+            <li class="hbar1"><a href="{% url 'myapp:feedback1' %}">Feedback</a></li>
+            <li class="hbar1"><a href="{% url 'myapp:review' %}">Review</a></li>
+            <li class="hbar1"><a href="{% url 'myapp:place_order' %}">Place Order</a></li>
+            <li class="hbar1"><a href="{% url 'myapp:index' %}">Home</a></li>
+            {% if user.is_authenticated %}
+                <li class="hbar1"><a href="{% url 'myapp:logout' %}">Logout</a></li>
+            {% else %}
+                <li class="hbar1"><a href="{% url 'myapp:login' %}">Login</a></li>
+            {% endif %}
+        </ul>
+    </nav>
 
-    {% block body_block %}
-    {% endblock %}
+    <main class="page">
+        <h1>{% block myhdg %}Hello User{% endblock %}</h1>
 
-    <hr />
-    <ul>
-        <li class="hbar1"><a href="{% url 'myapp:about' %}">Find out about this site</a></li>
-        <li class="hbar1"><a href="{% url 'myapp:findbooks' %}">Find books</a></li>
-        <li class="hbar1"><a href="{% url 'myapp:index' %}">Click here to return to main page</a></li>
-        {% if user.is_authenticated %}
-            <li class="hbar1"><a href="{% url 'myapp:logout' %}">Logout</a></li>
-        {% else %}
-            <li class="hbar1"><a href="{% url 'myapp:login' %}">Login</a></li>
-        {% endif %}
-    </ul>
+        <div class="card">
+            {% block body_block %}
+            {% endblock %}
+        </div>
+    </main>
 </body>
 </html>
